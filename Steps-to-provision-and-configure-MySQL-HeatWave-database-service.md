@@ -6,6 +6,7 @@ in order to do that we need:
 * OCI account
 * Configure Virtual Cloud Networks using wizard
 * Open ports 3306 and 33060 on private subnet's security list
+* Launch DB System
 * Launch a VM to access the database service
 * Access VM `ssh -i <private-key-file> opc@<vm-ip>`
 * Install MySQL Shell `sudo yum -y install mysql-shell`   
