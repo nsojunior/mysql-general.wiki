@@ -7,4 +7,5 @@ The source database may be on-premises or at any other cloud service that offers
 In order to star we need:
 
 * Source MySQL database provisioned, in this case I am using AWS RDS
-* 
+* Target MySQL HeatWave service provisioned in OCI
+* Compute instance (VM) provisioned with Oralce Linux 8 or any other Linux compatible with mysql-shell, for more info -> [Download MySQL Shell](https://dev.mysql.com/downloads/shell/)
