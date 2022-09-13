@@ -32,6 +32,7 @@ In order to star we need:
 These are the steps to migrate a MySQL DB to OCI and take advantages of all the benefits just Oracle can offer for your MySQL!
 
 Cheers!
+
 Narciso
 
 
