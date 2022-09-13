@@ -14,5 +14,9 @@ In order to star we need:
 * Set up secure access from compute instance to OCI to allow mysql-shell to connect to the buckets services
   * Create .oci/config file with OCI credentials found in OCI Consolde -> Profile menu -> User settings -> API Keys
   * Copy the API Key's private key created in previous step to the compute instance
-* Connect to the source MySQL using mysql-shell `mysqlsh <user>@<host>` and provide the password requested
-* Run the following command to dump  
+* Connect to the source MySQL using mysql-shell `mysqlsh <user>@<host>` and provide the password requested.
+  * for the demo: `mysqlsh admin@db-rds-2-mds.cgi3cyda05dn.us-east-1.rds.amazonaws.com`
+* Run the following command to dump the data to the bucket: `util.dumpSchemas(["<schema>"], "<bucket-folder", {dryRun:<true|false>, consistent:<true|false>, threads: <threads count>, ociConfigFile: "<oci-config-file-path>", osBucketName: "<bucket-name>", osNamespace: "<namespace>", ocimds: true, compatibility: ["strip_definers", "strip_restricted_grants", "create_invisible_pks", "force_innodb"]})`
+  * for the demo: util.dumpSchemas(["world"], "world-db-folder", {dryRun:true, consistent:false, threads: 8, ociConfigFile: "/home/opc/.oci/config", osBucketName: "bucket-rds2mysql", osNamespace: "idazzjlcjqzj", ocimds: true, compatibility: ["strip_definers", "strip_restricted_grants", "create_invisible_pks", "force_innodb"]})
+
+
