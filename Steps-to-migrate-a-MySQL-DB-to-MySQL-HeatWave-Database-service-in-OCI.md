@@ -10,7 +10,7 @@ In order to star we need:
 * Target MySQL HeatWave service provisioned in OCI
 * Compute instance (VM) provisioned with Oracle Linux 8 or any other Linux compatible with mysql-shell, for more info -> [Download MySQL Shell](https://dev.mysql.com/downloads/shell/)
 * Create bucket in OCI to store the exported DB
-* Install mysql-shell on compute instance `sudo yum install mysql-shell`
+* Install mysql-shell on compute instance `sudo yum install -y mysql-shell`
 * Set up secure access from compute instance to OCI to allow mysql-shell to connect to the buckets services
   * Create .oci/config file with OCI credentials found in OCI Console -> Profile menu -> User settings -> API Keys
   * Copy the API Key's private key created in previous step to the compute instance
