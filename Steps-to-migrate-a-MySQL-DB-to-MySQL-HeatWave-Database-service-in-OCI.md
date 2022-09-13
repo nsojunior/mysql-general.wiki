@@ -22,7 +22,7 @@ In order to star we need:
   * For the demo: `util.dumpSchemas(["world"], "world-db-folder", {dryRun:true, consistent:false, threads: 8, ociConfigFile: "/home/opc/.oci/config", osBucketName: "bucket-rds2mysql", osNamespace: "idazzjlcjqzj", ocimds: true, compatibility: ["strip_definers", "strip_restricted_grants", "create_invisible_pks", "force_innodb"]})`
 * Make sure the private subnet has the ports 3306 and 33060 open in its security list, to fnd the private subnet select click on your VCN at OCI Console -> Main Menu -> Networking -> Virtual Cloud Networks
 * On mysql-shell, disconnect from RDS and connect to MySQL HeatWave service in OCI issuing the command `\c <user>@<mysql-heatwave-private-ip>`
-  * For the demo: `\c amdin@172.16.1.118`
+  * For the demo: `\c admin@172.16.1.118`
 * Check the DBs available in MySQL HeatWave as well using mysql-shell `\sql show databases;`
 * Let's load the dump using this command in mysql-shell `util.loadDump("<bucket-folder>", {resetProgress:true, ignoreVersion:true, dryRun:<true|false>, threads: <threads-count>, ociConfigFile: "<oci-config-file-path>", osBucketName: "<bucket-name>", osNamespace: "<namespace-name>"})`
   * Find more details on [MySQL Shell 8.0 :: 11.6 Dump Loading Utility](https://dev.mysql.com/doc/mysql-shell/8.0/en/mysql-shell-utilities-load-dump.html) and [MySQL Shell Dump & Load part 1: Demo!](https://dev.mysql.com/blog-archive/mysql-shell-dump-load-part-1-demo/)
