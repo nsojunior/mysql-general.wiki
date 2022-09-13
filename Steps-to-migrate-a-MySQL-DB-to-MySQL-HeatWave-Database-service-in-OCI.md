@@ -8,11 +8,11 @@ In order to star we need:
 
 * Source MySQL database provisioned, in this case I am using AWS RDS
 * Target MySQL HeatWave service provisioned in OCI
-* Compute instance (VM) provisioned with Oralce Linux 8 or any other Linux compatible with mysql-shell, for more info -> [Download MySQL Shell](https://dev.mysql.com/downloads/shell/)
+* Compute instance (VM) provisioned with Oracle Linux 8 or any other Linux compatible with mysql-shell, for more info -> [Download MySQL Shell](https://dev.mysql.com/downloads/shell/)
 * Create bucket in OCI to store the exported DB
 * Install mysql-shell on compute instance `sudo yum install mysql-shell`
 * Set up secure access from compute instance to OCI to allow mysql-shell to connect to the buckets services
-  * Create .oci/config file with OCI credentials found in OCI Consolde -> Profile menu -> User settings -> API Keys
+  * Create .oci/config file with OCI credentials found in OCI Console -> Profile menu -> User settings -> API Keys
   * Copy the API Key's private key created in previous step to the compute instance
 * Connect to the source MySQL using mysql-shell `mysqlsh <user>@<host>` and provide the password requested.
   * for the demo: `mysqlsh admin@db-rds-2-mds.cgi3cyda05dn.us-east-1.rds.amazonaws.com`
@@ -20,7 +20,7 @@ In order to star we need:
 * Run the following command to dump the data to the bucket: `util.dumpSchemas(["<schema>"], "<bucket-folder>", {dryRun:<true|false>, consistent:<true|false>, threads: <threads-count>, ociConfigFile: "<oci-config-file-path>", osBucketName: "<bucket-name>", osNamespace: "<namespace-name>", ocimds: true, compatibility: ["strip_definers", "strip_restricted_grants", "create_invisible_pks", "force_innodb"]})`
   * Find more details at [MySQL Shell 8.0 :: 11.6 Dump Loading Utility](https://dev.mysql.com/doc/mysql-shell/8.0/en/mysql-shell-utilities-load-dump.html) and [MySQL Shell Dump & Load part 1: Demo!](https://dev.mysql.com/blog-archive/mysql-shell-dump-load-part-1-demo/)
   * For the demo: `util.dumpSchemas(["world"], "world-db-folder", {dryRun:true, consistent:false, threads: 8, ociConfigFile: "/home/opc/.oci/config", osBucketName: "bucket-rds2mysql", osNamespace: "idazzjlcjqzj", ocimds: true, compatibility: ["strip_definers", "strip_restricted_grants", "create_invisible_pks", "force_innodb"]})`
-* Make sure the private subnet has the ports 3306 and 33060 open in its security list, to fnd the private subnet select click on your VCN at OCI Consolde -> Main Menu -> Networking -> Virtual Cloud Networks
+* Make sure the private subnet has the ports 3306 and 33060 open in its security list, to fnd the private subnet select click on your VCN at OCI Console -> Main Menu -> Networking -> Virtual Cloud Networks
 * On mysql-shell, disconnect from RDS and connect to MySQL HeatWave service in OCI issuing the command `\c <user>@<mysql-heatwave-private-ip>`
   * For the demo: `\c amdin@172.16.1.118`
 * Check the DBs available in MySQL HeatWave as well using mysql-shell `\sql show databases;`
