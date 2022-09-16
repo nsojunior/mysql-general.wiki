@@ -25,7 +25,7 @@ In order to star we need:
   * For the demo: `\c admin@172.16.1.118`
 * Check the DBs available in MySQL HeatWave as well using mysql-shell `\sql show databases;`
 * Let's load the dump using this command in mysql-shell `util.loadDump("<bucket-folder>", {resetProgress:true, ignoreVersion:true, dryRun:<true|false>, threads: <threads-count>, ociConfigFile: "<oci-config-file-path>", osBucketName: "<bucket-name>", osNamespace: "<namespace-name>"})`
-  * Find more details on [MySQL Shell 8.0 :: 11.6 Dump Loading Utility](https://dev.mysql.com/doc/mysql-shell/8.0/en/mysql-shell-utilities-load-dump.html) and [MySQL Shell Dump & Load part 1: Demo!](https://dev.mysql.com/blog-archive/mysql-shell-dump-load-part-1-demo/)
+  * Find more details on [MySQL Shell 8.0 :: 11.6 Dump Loading Utility](https://dev.mysql.com/doc/mysql-shell/8.0/en/mysql-shell-utilities-load-dump.html)
   * For the demo: `util.loadDump("world-db-folder", {resetProgress:true, ignoreVersion:true, dryRun:true, threads: 32, ociConfigFile: "/home/opc/.oci/config", osBucketName: "bucket-rds2mysql", osNamespace: "idazzjlcjqzj"})`
 * Check database loaded using mysql-shell `\sql show databases`
 
